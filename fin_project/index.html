@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>영화예매 키오스크</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header with Movie Emoji Button -->
+        <header class="header">
+            <button id="homeBtn" class="home-btn" title="영화 선택으로 돌아가기">🎬</button>
+            <h1 class="app-title">영화예매 키오스크</h1>
+        </header>
+
+        <!-- Movie Selection Screen -->
+        <section id="movieScreen" class="screen active">
+            <div class="screen-content">
+                <h2>영화를 선택하세요</h2>
+                <div id="movieGrid" class="movie-grid">
+                    <!-- Movies will be rendered here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Screen -->
+        <section id="bookingScreen" class="screen hidden">
+            <div class="screen-content">
+                <h2 id="selectedMovieTitle">영화 제목</h2>
+                <div class="booking-content">
+                    <!-- People Selection Section -->
+                    <div class="people-section">
+                        <h3>인원 선택</h3>
+                        <div class="people-control">
+                            <button id="peopleMinus" class="btn-minus">−</button>
+                            <span id="peopleCount" class="people-count">1</span>
+                            <button id="peoplePlus" class="btn-plus">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Seat Selection Section -->
+                    <div class="seat-section">
+                        <h3>좌석 선택 (10×10)</h3>
+                        <div id="seatGrid" class="seat-grid">
+                            <!-- Seats will be rendered here by JavaScript -->
+                        </div>
+                        <div class="selected-seats-info">
+                            <p>선택된 좌석: <span id="selectedSeatsCount">0</span>개 (인원: <span id="requiredCount">1</span>명)</p>
+                            <p id="selectedSeatsList" class="seats-list"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="confirmBtn" class="confirm-btn" disabled>예약 확인</button>
+
+                <!-- Completion Message Overlay -->
+                <div id="completeMessage" class="message-overlay hidden">
+                    <div class="message-box">
+                        <p>예약이 완료되었습니다!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
